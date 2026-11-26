@@ -16,6 +16,10 @@ LABEL = (
 
 def main() -> None:
     os.umask(0o022)
+    # The gate allows 1-200 characters of UTF-8 text, one line, no
+    # trailing newline: refuse to write anything that would fail it.
+    assert 1 <= len(LABEL) <= 200, "label must be 1-200 characters"
+    assert "\n" not in LABEL, "label must be a single line"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
